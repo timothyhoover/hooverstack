@@ -48,5 +48,8 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? 'https://hooverstack.com').toS
   </head>
   <body>
     <slot />
+    <script>
+      import '~/lib/site-init.ts';
+    </script>
   </body>
 </html>
