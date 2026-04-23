@@ -1,0 +1,58 @@
+---
+import ExperienceCard from '~/components/experience-card.astro';
+import { experience } from '~/data/experience';
+---
+<section id="experience" class="py-24">
+  <div class="max-w-[var(--max-w)] mx-auto px-[var(--gutter)]">
+    <header class="flex items-end justify-between mb-10">
+      <h2 class="font-display font-bold text-[clamp(28px,3.2vw,44px)] tracking-[-0.02em]">
+        Experience
+      </h2>
+      <a href="/about" class="text-[13px] text-muted hover:text-text transition-colors">
+        Full story →
+      </a>
+    </header>
+  </div>
+
+  <div class="scroller" aria-label="Experience timeline">
+    <div class="scroller-track">
+      {experience.map((entry) => <ExperienceCard entry={entry} />)}
+      <div class="scroller-end">
+        <a href="/about" class="text-cool hover:opacity-75 transition-opacity text-[14px] font-medium">
+          Full story →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .scroller {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-hi) transparent;
+  }
+  .scroller::-webkit-scrollbar { height: 8px; }
+  .scroller::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 4px; }
+
+  .scroller-track {
+    display: flex;
+    gap: 20px;
+    padding: 0 var(--gutter);
+    width: max-content;
+  }
+
+  .scroller-track > :global(.experience-card) {
+    scroll-snap-align: start;
+  }
+
+  .scroller-end {
+    display: flex;
+    align-items: center;
+    min-width: 160px;
+    padding-right: 40px;
+  }
+</style>
