@@ -1,0 +1,30 @@
+/* hooverstack design tokens — single source of truth */
+:root {
+  /* palette */
+  --bg:            #0a0b10;
+  --bg-2:          #121218;
+  --bg-card:       #17171f;
+  --text:          #f2f2ee;
+  --muted:         #878192;
+  --muted-2:       #555560;
+  --accent-hot:    #ff3d8a;
+  --accent-cool:   #5ef2ff;
+  --border:        rgba(255, 255, 255, 0.07);
+  --border-hi:     rgba(255, 255, 255, 0.14);
+
+  /* typography */
+  --font-display:  'Clash Display', 'Inter', system-ui, sans-serif;
+  --font-body:     'DM Sans', system-ui, sans-serif;
+
+  /* layout */
+  --max-w:         1200px;
+  --gutter:        clamp(24px, 5vw, 80px);
+  --radius:        10px;
+  --radius-lg:     16px;
+
+  /* motion */
+  --ease:          cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast:      0.2s;
+  --dur-med:       0.28s;
+  --dur-slow:      0.75s;
+}
