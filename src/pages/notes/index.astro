@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '~/layouts/base-layout.astro';
+import Nav from '~/components/nav.astro';
+import Footer from '~/components/footer.astro';
+import NoteCard from '~/components/note-card.astro';
+
+const allNotes = await getCollection('notes');
+const sorted = allNotes.sort((a, b) => b.data.date.localeCompare(a.data.date));
+---
+<BaseLayout
+  title="Notes — Tim Hoover"
+  description="Writing from Tim Hoover — AI engineering, product, and team workflow."
+  path="/notes"
+  ogImage="/og/notes.png"
+>
+  <Nav />
+  <main class="pt-32 pb-20 max-w-[var(--max-w)] mx-auto px-[var(--gutter)]">
+    <header class="mb-12">
+      <h1 class="font-display font-bold text-[clamp(40px,5vw,64px)] tracking-[-0.03em] leading-tight">
+        Notes
+      </h1>
+      <p class="mt-4 text-muted max-w-xl">
+        Writing on AI engineering, products, and how I work. Full posts live on LinkedIn —
+        these cards are an index.
+      </p>
+    </header>
+
+    {sorted.length === 0 ? (
+      <div class="rounded-[var(--radius-lg)] border border-dashed border-border-hi p-16 text-center">
+        <p class="text-muted">
+          Nothing published yet. First post soon. In the meantime, I'm on{' '}
+          <a href="https://www.linkedin.com/in/tim-hoover/" target="_blank" rel="noopener noreferrer" class="text-cool hover:opacity-75 transition-opacity">
+            LinkedIn
+          </a>.
+        </p>
+      </div>
+    ) : (
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {sorted.map((note) => (
+          <NoteCard
+            title={note.data.title}
+            summary={note.data.summary}
+            date={note.data.date}
+            linkedin_url={note.data.linkedin_url}
+            cover_image={note.data.cover_image}
+          />
+        ))}
+      </div>
+    )}
+  </main>
+  <Footer />
+</BaseLayout>
