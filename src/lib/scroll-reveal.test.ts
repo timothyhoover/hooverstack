@@ -43,7 +43,7 @@ describe('initScrollReveal', () => {
 
     initScrollReveal();
     const inst = MockIntersectionObserver.lastInstance!;
-    inst.callback([{ isIntersecting: true, target: el } as IntersectionObserverEntry]);
+    inst.callback([{ isIntersecting: true, target: el } as unknown as IntersectionObserverEntry]);
 
     expect(el.classList.contains('revealed')).toBe(true);
     expect(inst.unobserved).toContain(el);
@@ -55,7 +55,7 @@ describe('initScrollReveal', () => {
 
     initScrollReveal();
     const inst = MockIntersectionObserver.lastInstance!;
-    inst.callback([{ isIntersecting: false, target: el } as IntersectionObserverEntry]);
+    inst.callback([{ isIntersecting: false, target: el } as unknown as IntersectionObserverEntry]);
 
     expect(el.classList.contains('revealed')).toBe(false);
     expect(inst.unobserved).not.toContain(el);

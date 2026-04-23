@@ -34,10 +34,10 @@ describe('initNavBlur', () => {
     initNavBlur();
     expect(observeMock).toHaveBeenCalledWith(sentinel);
 
-    capturedCallback?.([{ isIntersecting: false, target: sentinel } as IntersectionObserverEntry]);
+    capturedCallback?.([{ isIntersecting: false, target: sentinel } as unknown as IntersectionObserverEntry]);
     expect(nav.classList.contains('blurred')).toBe(true);
 
-    capturedCallback?.([{ isIntersecting: true, target: sentinel } as IntersectionObserverEntry]);
+    capturedCallback?.([{ isIntersecting: true, target: sentinel } as unknown as IntersectionObserverEntry]);
     expect(nav.classList.contains('blurred')).toBe(false);
   });
 });
