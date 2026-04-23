@@ -2,13 +2,14 @@ import { initCursorTrail } from './cursor-trail';
 import { initTypewriters } from './typewriter';
 import { initScrollReveal } from './scroll-reveal';
 import { initNavBlur } from './nav-blur';
+import { initTerminalTrigger } from './terminal-trigger';
 
 function boot() {
   initNavBlur();
   initScrollReveal();
   initTypewriters();
   initCursorTrail();
-  // initTerminalTrigger added in Task 25
+  initTerminalTrigger();
 }
 
 if (document.readyState === 'loading') {
