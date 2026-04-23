@@ -1,0 +1,15 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="mt-32 border-t border-border">
+  <div class="max-w-[var(--max-w)] mx-auto px-[var(--gutter)] py-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-muted">
+    <div class="flex items-center gap-5">
+      <a href="mailto:tim@hooverstack.com" class="hover:text-text transition-colors">Say hello — tim@hooverstack.com</a>
+      <a href="https://www.linkedin.com/in/tim-hoover/" target="_blank" rel="noopener noreferrer" class="text-cool hover:opacity-75 transition-opacity">LinkedIn ↗</a>
+    </div>
+    <div class="flex items-center gap-5">
+      <span>Built with Astro · v1.0</span>
+      <span>© {year} Tim Hoover</span>
+    </div>
+  </div>
+</footer>
