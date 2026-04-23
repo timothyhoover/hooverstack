@@ -1,10 +1,13 @@
 ---
-import '~/styles/global.css';
+import BaseLayout from '~/layouts/base-layout.astro';
 ---
-<!doctype html>
-<html lang="en">
-  <head><meta charset="UTF-8" /><title>hooverstack.com</title></head>
-  <body>
-    <h1 class="text-hot font-display">Tailwind works</h1>
-  </body>
-</html>
+<BaseLayout
+  title="Tim Hoover — hooverstack.com"
+  description="Engineering leader shipping AI-native software. Engineering Manager at DoorLoop. Based in Miami Beach."
+  path="/"
+>
+  <main class="p-8">
+    <h1 class="font-display text-5xl">hooverstack.com</h1>
+    <p class="mt-2 text-muted">Base layout is wired. Next: nav, hero, sections.</p>
+  </main>
+</BaseLayout>
