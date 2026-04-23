@@ -1,0 +1,45 @@
+---
+const links = [
+  { href: '/about', label: 'About' },
+  { href: '/notes', label: 'Notes' },
+  { href: 'https://www.linkedin.com/in/tim-hoover/', label: 'LinkedIn ↗', external: true, accent: 'cool' as const },
+];
+---
+<nav
+  id="site-nav"
+  class="fixed top-0 left-0 right-0 z-50 border-b border-transparent transition-colors duration-[var(--dur-med)]"
+>
+  <div
+    class="max-w-[var(--max-w)] mx-auto px-[var(--gutter)] h-14 flex items-center justify-between"
+  >
+    <a href="/" class="font-display font-bold text-[0.95rem] tracking-[-0.02em]">
+      Hoover<span class="opacity-50">/</span>Stack
+    </a>
+    <ul class="flex items-center gap-7 list-none m-0 p-0">
+      {links.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class:list={[
+              'text-[0.8rem] font-medium tracking-wide transition-colors duration-[var(--dur-fast)]',
+              link.accent === 'cool' ? 'text-cool hover:opacity-75' : 'text-muted hover:text-text',
+            ]}
+            target={link.external ? '_blank' : undefined}
+            rel={link.external ? 'noopener noreferrer' : undefined}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>
+
+<style>
+  #site-nav.blurred {
+    background: rgba(10, 11, 16, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom-color: var(--border);
+  }
+</style>
