@@ -1,0 +1,59 @@
+---
+export interface Props {
+  title: string;
+  summary: string;
+  date: string;
+  linkedin_url: string;
+  cover_image?: string;
+}
+const { title, summary, date, linkedin_url, cover_image } = Astro.props;
+const displayDate = new Date(date).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+---
+<a
+  href={linkedin_url}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="note-card"
+>
+  {cover_image && (
+    <div class="note-cover">
+      <img src={cover_image} alt="" loading="lazy" />
+    </div>
+  )}
+  <div class="note-body">
+    <div class="text-[10.5px] uppercase tracking-[0.14em] text-muted-2">{displayDate}</div>
+    <h3 class="font-display text-[20px] leading-tight tracking-[-0.015em] mt-1">{title}</h3>
+    <p class="mt-2 text-[13.5px] leading-[1.55] text-muted">{summary}</p>
+    <span class="inline-block mt-4 text-[12px] text-cool">Read on LinkedIn →</span>
+  </div>
+</a>
+
+<style>
+  .note-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 320px;
+    max-width: 360px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: border-color var(--dur-med) var(--ease), transform var(--dur-med) var(--ease);
+  }
+  .note-card:hover {
+    border-color: var(--border-hi);
+    transform: translateY(-2px);
+  }
+  .note-cover {
+    aspect-ratio: 16 / 9;
+    background: var(--bg-2);
+  }
+  .note-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .note-body {
+    padding: 18px 20px 20px;
+  }
+</style>

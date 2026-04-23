@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import NoteCard from '~/components/note-card.astro';
+
+const allNotes = await getCollection('notes');
+const latest = allNotes
+  .sort((a, b) => b.data.date.localeCompare(a.data.date))
+  .slice(0, 6);
+---
+<section id="notes" class="py-24 border-t border-border">
+  <div class="max-w-[var(--max-w)] mx-auto px-[var(--gutter)]">
+    <header class="flex items-end justify-between mb-10">
+      <h2 class="font-display font-bold text-[clamp(28px,3.2vw,44px)] tracking-[-0.02em]">
+        Notes
+      </h2>
+      <a href="/notes" class="text-[13px] text-muted hover:text-text transition-colors">
+        All notes →
+      </a>
+    </header>
+  </div>
+
+  {latest.length === 0 ? (
+    <div class="max-w-[var(--max-w)] mx-auto px-[var(--gutter)]">
+      <div class="rounded-[var(--radius-lg)] border border-dashed border-border-hi p-12 text-center">
+        <p class="text-muted text-[14px]">
+          Fresh writing is brewing. In the meantime, find me on{' '}
+          <a href="https://www.linkedin.com/in/tim-hoover/" target="_blank" rel="noopener noreferrer" class="text-cool hover:opacity-75 transition-opacity">
+            LinkedIn
+          </a>.
+        </p>
+      </div>
+    </div>
+  ) : (
+    <div class="scroller">
+      <div class="scroller-track">
+        {latest.map((note) => (
+          <NoteCard
+            title={note.data.title}
+            summary={note.data.summary}
+            date={note.data.date}
+            linkedin_url={note.data.linkedin_url}
+            cover_image={note.data.cover_image}
+          />
+        ))}
+      </div>
+    </div>
+  )}
+</section>
+
+<style>
+  .scroller {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-hi) transparent;
+  }
+  .scroller::-webkit-scrollbar { height: 8px; }
+  .scroller::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 4px; }
+  .scroller-track {
+    display: flex;
+    gap: 20px;
+    padding: 0 var(--gutter);
+    width: max-content;
+  }
+</style>
