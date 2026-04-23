@@ -1,0 +1,9 @@
+---
+export interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+<span class="inline-block text-[10.5px] uppercase tracking-[0.14em] text-muted border border-border px-2 py-[2px] rounded">
+  {label}
+</span>

@@ -1,0 +1,32 @@
+---
+export interface Props {
+  href?: string;
+  variant?: 'primary' | 'ghost';
+  external?: boolean;
+  class?: string;
+}
+const {
+  href,
+  variant = 'primary',
+  external = false,
+  class: className = '',
+} = Astro.props;
+const Tag = href ? 'a' : 'button';
+const colorClass =
+  variant === 'primary'
+    ? 'text-cool border-cool hover:bg-cool/10'
+    : 'text-hot border-hot hover:bg-hot/10';
+---
+<Tag
+  href={href}
+  class:list={[
+    'inline-flex items-center gap-2 px-4 py-2 rounded-full border text-sm font-medium tracking-wide',
+    'transition-colors duration-[var(--dur-fast)]',
+    colorClass,
+    className,
+  ]}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+>
+  <slot />
+</Tag>
