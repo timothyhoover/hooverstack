@@ -45,6 +45,10 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? 'https://hooverstack.com').toS
     <meta name="twitter:image" content={ogImageUrl} />
 
     <title>{title}</title>
+
+    {import.meta.env.PROD && (
+      <script is:inline defer data-domain="hooverstack.com" src="https://plausible.io/js/script.js"></script>
+    )}
   </head>
   <body>
     <slot />
