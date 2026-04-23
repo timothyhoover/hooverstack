@@ -4,11 +4,11 @@
 
 **Goal:** Ship hooverstack.com — Tim Hoover's personal brand site — per the approved design spec at `docs/superpowers/specs/2026-04-22-hooverstack-design.md`. Homepage leads with an experience timeline; `/about` carries the long-form story; `/notes` hosts LinkedIn-teaser cards. Miami Vice palette, Clash Display + DM Sans, vanilla-TS animations, a React terminal easter egg, deploy on Vercel.
 
-**Architecture:** Astro 4 is the shell — all pages are static HTML. Small animations (cursor trail, typewriter, scroll reveal, nav blur) are vanilla TypeScript loaded from the base layout. React is loaded **only** when the terminal easter egg is triggered (press `~`), so the homepage bundle stays under ~15KB JS. Content model: experience lives as typed data in `src/data/experience.ts`, `/about` is an MDX page, notes are a Zod-validated Astro content collection (empty at launch). Styling uses CSS custom properties in `src/styles/tokens.css` as the source of truth; Tailwind v4 maps through them via `@theme`.
+**Architecture:** Astro 5 is the shell — all pages are static HTML. Small animations (cursor trail, typewriter, scroll reveal, nav blur) are vanilla TypeScript loaded from the base layout. React is loaded **only** when the terminal easter egg is triggered (press `~`), so the homepage bundle stays under ~15KB JS. Content model: experience lives as typed data in `src/data/experience.ts`, `/about` is an MDX page, notes are a Zod-validated Astro content collection (empty at launch). Styling uses CSS custom properties in `src/styles/tokens.css` as the source of truth; Tailwind v4 maps through them via `@theme`.
 
 **Tech Stack:**
-- Astro 4 (`@astrojs/react`, `@astrojs/mdx`, `@astrojs/sitemap`, `@astrojs/tailwind`)
-- React 18 + TypeScript (terminal island only)
+- Astro 5 (`@astrojs/react@^4`, `@astrojs/mdx@^4`, `@astrojs/sitemap@^3`)
+- React 18 + TypeScript 5 (terminal island only)
 - Tailwind v4
 - Vitest + happy-dom + @testing-library/react for unit tests
 - Vercel hosting
@@ -183,11 +183,13 @@ Then replace `package.json` with:
 
 - [ ] **Step 3: Install Astro + integrations**
 
+Pin explicit versions to avoid peer-dep drift — `pnpm add` resolves to latest by default, which causes conflicts (TypeScript 6, `@types/react` 19) that Astro's older peer constraints don't accept.
+
 Run:
 ```bash
-pnpm add astro@^4 @astrojs/react@^3 @astrojs/mdx@^4 @astrojs/sitemap@^3 @astrojs/check typescript
+pnpm add astro@^5 @astrojs/react@^4 @astrojs/mdx@^4 @astrojs/sitemap@^3 @astrojs/check@^0.9 typescript@^5
 pnpm add react@^18 react-dom@^18
-pnpm add -D @types/react @types/react-dom
+pnpm add -D @types/react@^18 @types/react-dom@^18
 ```
 
 - [ ] **Step 4: Create astro.config.mjs**
