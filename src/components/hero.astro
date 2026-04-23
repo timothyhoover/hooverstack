@@ -1,0 +1,77 @@
+---
+import Button from '~/components/ui/button.astro';
+---
+<section id="hero" class="relative min-h-[100svh] flex items-end">
+  <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <span class="dot dot-a"></span>
+    <span class="dot dot-b"></span>
+  </div>
+
+  <div class="relative max-w-[var(--max-w)] mx-auto w-full px-[var(--gutter)] pt-32 pb-20">
+    <div class="text-[11px] font-medium tracking-[0.18em] uppercase text-hot mb-7">
+      MIAMI BEACH · EN / ES
+    </div>
+
+    <h1 class="hero-name font-display">Tim<br />Hoover<span class="dot-period">.</span></h1>
+
+    <div class="mt-12 grid gap-10 md:grid-cols-[1fr_auto] md:items-end">
+      <div class="max-w-[560px]">
+        <p class="text-[18px] font-medium text-text" data-typewriter>
+          Engineering leader shipping AI-native software.
+        </p>
+        <p class="mt-3 text-[14px] text-muted leading-[1.55]">
+          Engineering Manager at DoorLoop, leading AI financial reporting and AI-first team collaboration.
+          Previously engineering at Porter. Miami Beach, EN / ES.
+        </p>
+      </div>
+      <div>
+        <Button href="#experience" variant="primary">Read the story ↓</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-name {
+    font-size: clamp(72px, 13vw, 180px);
+    font-weight: 900;
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+    margin-left: -0.04em;
+    background: linear-gradient(120deg, #ffffff 0%, #ffffff 40%, var(--accent-cool) 75%, var(--accent-hot) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .dot-period {
+    -webkit-text-fill-color: var(--accent-hot);
+    color: var(--accent-hot);
+  }
+  .dot {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(0.5px);
+    animation: breathe 2.6s var(--ease) infinite;
+  }
+  .dot-a {
+    width: 10px; height: 10px;
+    background: var(--accent-hot);
+    box-shadow: 0 0 20px var(--accent-hot);
+    top: 48%; left: 58%;
+    animation-delay: 0s;
+  }
+  .dot-b {
+    width: 8px; height: 8px;
+    background: var(--accent-cool);
+    box-shadow: 0 0 16px var(--accent-cool);
+    bottom: 32%; right: 36%;
+    animation-delay: 1.3s;
+  }
+  @keyframes breathe {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50%      { opacity: 1;   transform: scale(1.15); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dot { animation: none; opacity: 0.85; }
+  }
+</style>
