@@ -1,0 +1,25 @@
+src/components/nav.astro
+  s_2beb9dcb38f106::t_8ecb628becc873 2-4,7
+src/components/notes-scroller.astro
+  s_2beb9dcb38f106::t_4e57f5a6ce9835 10,50
+src/data/experience.ts
+  s_2beb9dcb38f106::t_1ac85c8dbb4939 24,29-31,34-46,62
+src/pages/about.mdx
+  s_2beb9dcb38f106::t_125bc2becfa7f1 20-22,26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "92f45fff61ccdde908142beb6518a337b825db1d",
+  "prompts": {},
+  "sessions": {
+    "s_2beb9dcb38f106": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37abcf04-cc20-4b90-a659-f039f5ad3864",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Timothy Hoover <timmchoover@gmail.com>"
+    }
+  }
+}
