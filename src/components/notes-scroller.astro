@@ -7,6 +7,7 @@ const latest = allNotes
   .sort((a, b) => b.data.date.localeCompare(a.data.date))
   .slice(0, 6);
 ---
+{latest.length > 0 && (
 <section id="notes" class="py-24 border-t border-border">
   <div class="max-w-[var(--max-w)] mx-auto px-[var(--gutter)]">
     <header class="flex items-end justify-between mb-10">
@@ -46,6 +47,7 @@ const latest = allNotes
     </div>
   )}
 </section>
+)}
 
 <style>
   .scroller {
