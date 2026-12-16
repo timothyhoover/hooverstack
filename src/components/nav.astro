@@ -1,7 +1,10 @@
 ---
+import { getCollection } from 'astro:content';
+
+const hasNotes = (await getCollection('notes')).length > 0;
 const links = [
   { href: '/about', label: 'About' },
-  { href: '/notes', label: 'Notes' },
+  ...(hasNotes ? [{ href: '/notes', label: 'Notes' }] : []),
   { href: 'https://www.linkedin.com/in/tim-hoover/', label: 'LinkedIn ↗', external: true, accent: 'cool' as const },
 ];
 ---

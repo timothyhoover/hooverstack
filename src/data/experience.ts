@@ -21,16 +21,29 @@ export const experience: Experience[] = [
   {
     company: 'DoorLoop',
     role: 'Engineering Manager',
-    start: 'May 2023',
+    start: 'Mar 2026',
     end: 'present',
     location: 'Miami Beach',
     current: true,
     highlights: [
-      'Building AI-powered financial reporting products.',
-      'Established AI-first team collaboration workflows for the engineering org.',
-      "Part of the team behind DoorLoop's Series B ($100M, 2024).",
+      "Lead a team of 5 engineers owning DoorLoop's accounting and reporting domain, including AI-powered financial reporting.",
+      'Took severity incidents and SLA breaches to zero.',
+      'Turned the team AI-native: Claude Code and Conductor as daily tools, plus our own agent harnesses.',
     ],
     tags: ['AI', 'product', 'engineering leadership'],
+  },
+  {
+    company: 'DoorLoop',
+    role: 'Senior Full Stack Engineer',
+    start: 'May 2023',
+    end: 'Mar 2026',
+    location: 'Miami Beach',
+    highlights: [
+      'Fixed our Plaid bank sync, which had been a leading cause of churn.',
+      'Built a custom OAuth2 system that opened DoorLoop to third-party apps.',
+      "Part of the team behind DoorLoop's Series B ($100M, 2024).",
+    ],
+    tags: ['full-stack', 'fintech', 'integrations'],
     talks: [
       {
         title: 'Optimizing Web Performance with Angular',
@@ -46,7 +59,7 @@ export const experience: Experience[] = [
     end: '2023',
     location: 'Miami Beach',
     highlights: [
-      'Built product and engineering on Porter — the multi-vendor ordering platform (QR-code digital ordering for food halls, breweries, festivals, food trucks, and venues).',
+      'Early engineer and co-architect of Porter v2 — the multi-vendor, multi-location ordering platform (QR-code digital ordering for food halls, breweries, festivals, food trucks, and venues).',
       'Platform now serves 300,000+ active users.',
     ],
     tags: ['full-stack', 'product', 'marketplace'],
